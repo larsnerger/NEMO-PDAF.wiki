@@ -54,5 +54,9 @@ To prepare the compilation one can copy the content of `MY_SRC_nemoXX` according
 
 ***Note:*** The NEMO-PDAF code provides modifued NEMO files for NEMO 4.0 and 4.0.7. If you use another 4.0.X version, please you might need to adapt the NEMO codes youself. For this you can diff the provided files with the original files in the NEMO src/ directory. You can find the adaptions for interfacing the PDAF when searching for 'PDAF'. They are all enclosed with a preprocessor check for `key_USE_PDAF`. 
 
+### Compilation ###
+
+After these preparation you should be ready to compile NEMO with activated PDAF coupling. For this use `makenemo` as common for building NEMO, but specify the external source directory and adding the preprocessor key `key_USE_PDAF`. For example one can compile as follows<br>
+`./makenemo -n NEMO-PDAF_test -r REFERENCE_CONFIG -m YOUR_ARCH_FILE -e 'PATH_TO_MY_SRC_pdaf' add_key 'key_USE_PDAF' -j 8`
 
 
