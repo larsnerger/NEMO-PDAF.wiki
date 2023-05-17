@@ -44,6 +44,9 @@ and then to adapt the settings of `%USER_INC` and `%USER_LIB` e.g. to read<br>
 
 Because PDAF uses the BLAS and LAPACK linear algebra library, one also needs to specify these. 
 
+***Important:*** 
+The PDAF user code uses parallel NetCDF for file writing. Thus, one needs to specify a parallel NetCDF library. (Most likely you use such already for XIOS)
+
 ### Prepare MY_SRC directory ###
 
 NEMO's build process allows to specify a single external directory with adapted code. The NEMO-PDAF model-binding is distributed into two directories:<br>
@@ -58,5 +61,15 @@ To prepare the compilation one can copy the content of `MY_SRC_nemoXX` according
 
 After these preparation you should be ready to compile NEMO with activated PDAF coupling. For this use `makenemo` as common for building NEMO, but specify the external source directory and adding the preprocessor key `key_USE_PDAF`. For example one can compile as follows<br>
 `./makenemo -n NEMO-PDAF_test -r REFERENCE_CONFIG -m YOUR_ARCH_FILE -e 'PATH_TO_MY_SRC_pdaf' add_key 'key_USE_PDAF' -j 8`
+
+
+## Running NEMO-PDAF ##
+
+We usually run NEMO-PDAF outside of the NEMO directory. An example run script used with SLURM and OpenMPI is in `run/run_NEMO-PDAF_N4.sl`. This is an example, and it is unlikely that works with your setup without changes.
+
+Important aspects of the run script are:<br>
+- We recommend to run each NEMO task in a separate directory. This avoids conflicts in the file handling. The run script generates up to 99 numbered subdirectores and then links the necessary input files into these directories. Then each NEMO task is started in a separate directory, but within a single 'srun' command so that they all share the same MPI work communicator.
+- We usually deactivate the NEMO file writing (except restart files) and let only the PDAF user code write the ensmeble mean and variance into files
+- In any case, XIOS needs configuration files. The directory `run/config/` contains the configuration files used by the run script (only those which are modified for ensemble output). These are examples of the configuration of XIOS (tested only with XIOS 2.0) for ensemble output (Generally XIOS writes all outputs into the directory `001`) but needs different xml configuration files for each NEMO ensemble task.
 
 
