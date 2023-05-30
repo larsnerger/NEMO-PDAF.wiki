@@ -30,5 +30,5 @@ The program writes a NetCDF file holding the singular values (EOFs) and singular
 
 ## Using the covariance matrix 
 
-To use the coariance matrix to initialize the ensemble for data assimilation, one has to specify the file `file_covar` in `namelist_cfg.pdaf` and one has to set `type_ens_init = 3`. In this case, the ensemble is directly sampled from the coviarance matrix information. 
+To use the coariance matrix to initialize the ensemble for data assimilation, one has to specify the file `file_covar` in `namelist_cfg.pdaf` and one has to set `type_ens_init = 3`. In this case, the ensemble is directly sampled from the covariance matrix information. 
 
