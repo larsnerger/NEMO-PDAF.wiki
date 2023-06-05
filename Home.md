@@ -33,6 +33,8 @@ In NEMO's directory `mk` add the following lines to the files `bld.cfg`, `bld_pr
 
 ### Adapt arch file ###
 
+An example of the adaptions described here is shown in the file `run/arch-linux_mpifort_PDAF.fcm`.
+
 As usual for compiling NEMO one needs to specify an arch file. For compiling NEMO-PDAF one needs to adapt this file to include the include path to PDAF and the linking of the PDAF library. A possibility is to add the following lines<br>
 
 `%PDAF_HOME           [PATH_TO_PDAF_ROOT]`<br>
