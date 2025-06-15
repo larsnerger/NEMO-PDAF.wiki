@@ -28,8 +28,12 @@ The NEMO-PDAF user codes include modules that are provided by PDAF. To enable th
 
 In NEMO's directory `mk` add the following lines to the files `bld.cfg`, `bld_preproagr.cfg`, and `bldxag.cfg`:<br>
 
+For PDAF2:<br>
 `bld::excl_dep        use::pdafomi`<br>
 `bld::excl_dep        use::pdaf_interfaces_module`
+
+For PDAF3:<br>
+`bld::excl_dep        use::pdaf`<br>
 
 ### Adapt arch file ###
 
